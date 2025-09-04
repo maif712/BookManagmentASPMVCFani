@@ -1,0 +1,31 @@
+﻿@model List<Books>
+
+
+@section Styles {
+<link rel="stylesheet" href="~/css/home.css">
+}
+
+
+
+<h1 class="home-title">Featured Books</h1>
+<section class="book-grid">
+
+    @foreach(var book in Model)
+    {
+        <article class="book-card">
+            <a asp-controller="Book" asp-action="Details" asp-route-id="@book.Id" class="book-link-wrapper">
+                <h3 class="book-title">@book.Title</h3>
+            </a>
+            <p class="book-author">@book.Author</p>
+            <div class="book-meta">
+                <span class="book-category">@book.Category</span>
+                <span class="book-year">@book.PublishYear</span>
+                <span class="book-pages">@book.PageNumber pages</span>
+            </div>
+            <div class="book-footer">
+                <span class="book-rating">@book.Rating/5 Rating</span>
+                <span class="book-price">$@book.Price</span>
+            </div>
+        </article>
+    }
+</section>

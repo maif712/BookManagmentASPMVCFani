@@ -1,0 +1,215 @@
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 3px;
+    border-radius: 12px;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: -200%; /* Make it huge */
+    animation: rotate 4s linear infinite;
+}
+
+.stat-card-1::before {
+    background: conic-gradient(from 0deg, transparent 0% 75%, #667eea 85%, #764ba2 95%, transparent 100%);
+}
+
+.stat-card-2::before {
+    background: conic-gradient(from 0deg, transparent 0% 75%, #2af598 85%, #009efd 95%, transparent 100%);
+}
+
+.stat-card-3::before {
+    background: conic-gradient(from 0deg, transparent 0% 75%, #ff7e5f 85%, #feb47b 95%, transparent 100%);
+}
+
+.stat-card-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 10px; /* Slightly smaller than parent to show border */
+    background-color: var(--card-bg);
+    position: relative;
+    z-index: 1;
+    height: 100%;
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+}
+
+.stat-card-1 .stat-icon { background-color: #764ba2; }
+.stat-card-2 .stat-icon { background-color: #009efd; }
+.stat-card-3 .stat-icon { background-color: #ff7e5f; }
+
+
+.stat-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.stat-info h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.stat-info p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--heading-color);
+}
+
+.book-list {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.book-table th,
+.book-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.book-table tr:last-child td {
+    border-bottom: none;
+}
+
+.book-table tbody tr:hover {
+    background-color: var(--secondary-color);
+}
+
+.book-table thead {
+    border-bottom: 2px solid var(--border-color);
+}
+
+.book-table th {
+    color: var(--text-color);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.btn-action {
+    color: var(--accent-color);
+    font-weight: 500;
+    text-decoration: none;
+    margin-right: 1rem;
+    transition: color 0.2s ease;
+}
+
+.btn-action:hover {
+    color: var(--hover-color);
+    text-decoration: underline;
+}
+
+.btn-delete {
+    color: #e74c3c;
+}
+.btn-delete:hover {
+    color: #c0392b;
+}
+
+.actions-cell {
+    /*display: flex;*/
+    align-items: center;
+    gap: 1rem;
+}
+
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .book-table thead {
+        display: none;
+    }
+
+    .book-table,
+    .book-table tbody,
+    .book-table tr,
+    .book-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .book-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.5rem;
+    }
+
+    .book-table tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .book-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.75rem;
+    }
+
+    .book-table tr td:last-child {
+        border-bottom: none;
+    }
+
+    .book-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.75rem;
+        width: calc(50% - 1.5rem);
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--heading-color);
+    }
+}

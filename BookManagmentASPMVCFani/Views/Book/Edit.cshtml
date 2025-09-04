@@ -1,0 +1,50 @@
+﻿@model Books
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/form.css">
+}
+
+
+
+<h1>Edit Book</h1>
+<form class="book-form" asp-controller="Book" asp-action="Edit" asp-route-id="@Model.Id" method="Post">
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" asp-for="Title" required>
+    </div>
+    <div class="form-group">
+        <label for="author">Author</label>
+        <input type="text" id="author" asp-for="Author" required>
+    </div>
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" asp-for="Category" required>
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Science Fiction">Science Fiction</option>
+            <option value="Biography">Biography</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="price">Price</label>
+        <input type="number" id="price" asp-for="Price" min="0.00" step="0.01" required>
+    </div>
+    <div class="form-group">
+        <label for="publishedDate">Published Date</label>
+        <input type="number" id="publishedDate" asp-for="PublishYear" required>
+    </div>
+    <div class="form-group">
+        <label for="pages">Number of Pages</label>
+        <input type="number" id="pages" asp-for="PageNumber" min="1" required>
+    </div>
+    <div class="form-group">
+        <label for="rating">Rating (1-5)</label>
+        <input type="number" id="rating" asp-for="Rating" min="1" step="0.1" max="5" required>
+    </div>
+    <div class="form-actions">
+        <a asp-controller="Book" asp-action="Index" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </div>
+</form>
